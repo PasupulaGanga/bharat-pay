@@ -12,7 +12,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "TeEmbed","No
 header{background:var(--brick);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
 header i{flex:none;width:40px;height:40px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center}
 header b{display:block;font-size:19px;letter-spacing:.04em}header small{opacity:.9;font-size:13px}
-.demo{background:#fff3c4;color:#5a4300;text-align:center;font-size:14px;font-weight:700;padding:8px 14px;border-bottom:2px solid #ecd48a}
+.demo{position:sticky;top:0;z-index:2;background:#fff3c4;color:#5a1d0e;text-align:center;font-size:19px;font-weight:800;padding:12px 14px;border-bottom:3px solid #d98a3d;animation:demo 1.6s steps(1,end) infinite}
+@keyframes demo{0%{background:#fff3c4;color:#5a1d0e;border-color:#d98a3d}50%{background:#2A1A12;color:#fff3c4;border-color:#2A1A12}}
+@media (prefers-reduced-motion:reduce){.demo{animation:none}}
 .lang{display:flex;gap:8px;justify-content:center;padding:12px}
 .lang button{font:inherit;min-height:44px;padding:4px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:600}
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -32,14 +34,14 @@ main{max-width:480px;margin:0 auto;padding:4px 16px 30px}
 <body>
 <header><i><svg width="24" height="24" viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="9" y="7" width="10" height="5" fill="#fff"/><circle cx="10" cy="16" r="1.6" fill="#fff"/><circle cx="18" cy="16" r="1.6" fill="#fff"/><path d="M8 21 L5 25 M20 21 L23 25" stroke="#fff" stroke-width="2.4"/></svg></i>
 <div><b>BHARAT RAILWAY PAY</b><small>AHPS Class 9 exhibit</small></div></header>
-<div class="demo" id="demo">Exhibit demo · no real money is taken</div>
+<div class="demo" id="demo" role="status">Demo only · No real money is taken</div>
 <div class="lang"><button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="te">తెలుగు</button></div>
 <main id="main"></main>
 <script>
 {
 const DEST = {NDLS:{en:'New Delhi',hi:'नई दिल्ली',te:'న్యూ ఢిల్లీ'},NZM:{en:'H. Nizamuddin',hi:'ह. निज़ामुद्दीन',te:'హ. నిజాముద్దీన్'},HWH:{en:'Howrah',hi:'हावड़ा',te:'హౌరా'},DNR:{en:'Danapur',hi:'दानापुर',te:'దానాపూర్'},CSMT:{en:'Mumbai CSMT',hi:'मुंबई सीएसएमटी',te:'ముంబై సీఎస్ఎంటీ'},PUNE:{en:'Pune',hi:'पुणे',te:'పుణె'},VSKP:{en:'Visakhapatnam',hi:'विशाखापत्तनम',te:'విశాఖపట్నం'},TPTY:{en:'Tirupati',hi:'तिरुपति',te:'తిరుపతి'},TBM:{en:'Tambaram',hi:'ताम्बरम',te:'తాంబరం'},YPR:{en:'Yesvantpur',hi:'यशवंतपुर',te:'యశ్వంతపూర్'},TVC:{en:'Trivandrum',hi:'तिरुवनंतपुरम',te:'తిరువనంతపురం'}};
 const TX = {
-  demo:{en:'Exhibit demo · no real money is taken',hi:'प्रदर्शनी डेमो · कोई असली पैसा नहीं लिया जाता',te:'ప్రదర్శన డెమో · నిజమైన డబ్బు తీసుకోబడదు'},
+  demo:{en:'Demo only · No real money is taken',hi:'केवल डेमो · कोई असली पैसा नहीं लिया जाता',te:'డెమో మాత్రమే · నిజమైన డబ్బు తీసుకోబడదు'},
   payFor:{en:'Pay for your ticket',hi:'अपने टिकट का भुगतान करें',te:'మీ టికెట్‌కు చెల్లించండి'},
   ticket:{en:'Ticket',hi:'टिकट',te:'టికెట్'}, plat:{en:'Platform ticket',hi:'प्लेटफ़ॉर्म टिकट',te:'ప్లాట్‌ఫారం టికెట్'}, jour:{en:'Journey ticket',hi:'यात्रा टिकट',te:'ప్రయాణ టికెట్'},
   route:{en:'Route',hi:'मार्ग',te:'మార్గం'}, pass:{en:'Passengers',hi:'यात्री',te:'ప్రయాణికులు'}, no:{en:'Ticket no.',hi:'टिकट नं.',te:'టికెట్ నం.'},
