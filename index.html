@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bharat Railway Pay · exhibit demo</title>
 <meta name="robots" content="noindex">
 <style>
@@ -31,6 +31,11 @@ main{max-width:480px;margin:0 auto;padding:4px 16px 30px}
 .code{font:800 64px/1 ui-monospace,monospace;letter-spacing:.18em;background:var(--ink);color:#fff;border-radius:14px;padding:14px 0 14px .18em;margin:14px 0}
 .note{font-size:14px;color:#6a4a38;text-align:center;margin-top:14px}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* Bigger screens: same layout, scaled up so it never looks tiny on a tablet or laptop. */
+@media (min-width:700px) and (min-height:700px){body{zoom:1.25}main{padding-top:10px}}
+@media (min-width:1200px) and (min-height:900px){body{zoom:1.45}}
+/* Phones turned sideways: slimmer header and banner. */
+@media (max-height:480px) and (orientation:landscape){header{padding:6px 14px}header i{width:32px;height:32px}.demo{font-size:16px;padding:6px 10px}.lang{padding:6px}.lang button{min-height:38px}.amt{font-size:40px}.code{font-size:48px;padding:8px 0 8px .18em}main{max-width:560px}}
 </style></head>
 <body>
 <header><i><svg width="24" height="24" viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="9" y="7" width="10" height="5" fill="#fff"/><circle cx="10" cy="16" r="1.6" fill="#fff"/><circle cx="18" cy="16" r="1.6" fill="#fff"/><path d="M8 21 L5 25 M20 21 L23 25" stroke="#fff" stroke-width="2.4"/></svg></i>
