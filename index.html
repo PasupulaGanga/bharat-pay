@@ -22,9 +22,11 @@ main{max-width:480px;margin:0 auto;padding:4px 16px 30px}
 .card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:10px}
 .amt{font:800 52px/1.1 ui-monospace,monospace;color:var(--brick);margin:4px 0 6px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px}.kv dt{color:#6a4a38}.kv dd{margin:0;font-weight:700}
-.pay{width:100%;min-height:60px;margin-top:18px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:800 22px system-ui,sans-serif;cursor:pointer}
+.pay{width:100%;min-height:60px;margin-top:18px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:800 22px "TeEmbed","Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
 .pay:disabled{opacity:.6}
 .pdfb{background:var(--blue);margin-top:8px;font-size:19px}
+.pdfb.big{min-height:66px;font-size:21px}
+.split{font-size:14px;color:#6a4a38;margin:10px 0 0}
 .spin{width:64px;height:64px;border-radius:50%;border:8px solid #e6f4ea;border-top-color:var(--ok);animation:sp 1s linear infinite;margin:18px auto}
 @keyframes sp{to{transform:rotate(1turn)}}
 .done{text-align:center}.tick{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:44px;margin:6px auto}
@@ -2358,12 +2360,23 @@ const TX = {
   later:{en:'Came back later? Tap "Print with PIN" on the ATVM start screen.',hi:'बाद में आए? ATVM की शुरुआती स्क्रीन पर "PIN से प्रिंट" दबाएँ।',te:'తర్వాత వచ్చారా? ATVM ప్రారంభ స్క్రీన్‌లో "PINతో ప్రింట్" నొక్కండి.'},
   pdf:{en:'Download e-ticket (PDF)',hi:'ई-टिकट डाउनलोड करें (PDF)',te:'ఇ-టికెట్ డౌన్‌లోడ్ చేయండి (PDF)'},
   pdfDone:{en:'E-ticket saved. Check your downloads.',hi:'ई-टिकट सहेजा गया। डाउनलोड देखें।',te:'ఇ-టికెట్ సేవ్ అయింది. డౌన్‌లోడ్‌లు చూడండి.'},
+  payE:{en:'Pay for your e-ticket',hi:'अपने ई-टिकट का भुगतान करें',te:'మీ ఇ-టికెట్‌కు చెల్లించండి'},
+  pnr:{en:'PNR',hi:'पीएनआर',te:'పీఎన్ఆర్'}, train:{en:'Train',hi:'ट्रेन',te:'రైలు'}, date:{en:'Journey date',hi:'यात्रा तिथि',te:'ప్రయాణ తేదీ'},
+  cls:{en:'Class',hi:'श्रेणी',te:'తరగతి'}, seat:{en:'Coach / seat',hi:'कोच / सीट',te:'కోచ్ / సీటు'}, pax1:{en:'Passenger',hi:'यात्री',te:'ప్రయాణికుడు'},
+  fare:{en:'Fare',hi:'किराया',te:'ఛార్జీ'}, male:{en:'Male',hi:'पुरुष',te:'పురుషుడు'}, female:{en:'Female',hi:'महिला',te:'స్త్రీ'}, yrs:{en:'years',hi:'वर्ष',te:'సంవత్సరాలు'},
+  fareSplit:{en:'Base fare + reservation fee + superfast + GST',hi:'मूल किराया + आरक्षण शुल्क + सुपरफ़ास्ट + जीएसटी',te:'బేస్ ఛార్జీ + రిజర్వేషన్ ఫీజు + సూపర్‌ఫాస్ట్ + జీఎస్టీ'},
+  dlNow:{en:'Your e-ticket is ready. Download it and show it to the ticket checker.',hi:'आपका ई-टिकट तैयार है। इसे डाउनलोड करें और टिकट चेकर को दिखाएँ।',te:'మీ ఇ-టికెట్ సిద్ధంగా ఉంది. డౌన్‌లోడ్ చేసి టికెట్ చెకర్‌కు చూపించండి.'},
+  noTk:{en:'Ticket not found. Scan the QR code on the board again.',hi:'टिकट नहीं मिला। बोर्ड का QR कोड फिर से स्कैन करें।',te:'టికెట్ కనబడలేదు. బోర్డుపై ఉన్న QR కోడ్‌ను మళ్లీ స్కాన్ చేయండి.'},
   noData:{en:'Scan the QR code shown on the ATVM screen to pay.',hi:'भुगतान के लिए ATVM स्क्रीन पर दिख रहा QR कोड स्कैन करें।',te:'చెల్లించడానికి ATVM స్క్రీన్‌పై ఉన్న QR కోడ్‌ను స్కాన్ చేయండి.'},
   model:{en:'This is a model payment page for a school railway exhibit. Nothing is charged.',hi:'यह स्कूल रेलवे प्रदर्शनी का मॉडल भुगतान पेज है। कुछ भी शुल्क नहीं लिया जाता।',te:'ఇది పాఠశాల రైల్వే ప్రదర్శన కోసం నమూనా చెల్లింపు పేజీ. ఏమీ వసూలు చేయబడదు.'},
 };
 // The same rule as the ATVM app: both work out the code from the ticket number, fare and destination.
 function payCode(n, f, d) { let h = 2166136261; const s = 'BR|' + n + '|' + f + '|' + d; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return String(1000 + (h % 9000)); }
+// Our 100 printed tickets: pnr, train, name, date, km, class, class name, dest, coach, seat, sex, age, base, res fee, superfast, GST, total
+const TICKETS = {"BR000001":["113-4746093","12437","SC NZM RAJDHANI EXP","20-01-2027",1660,"3A","AC 3 TIER","NZM","B3","65 LB","F",59,1825,40,45,96,2006],"BR000002":["178-2354318","12285","SC NZM DURONTO EXP","16-01-2027",1660,"2A","AC 2 TIER","NZM","A2","38 UB","M",27,2625,50,45,136,2856],"BR000003":["126-7664202","12723","TELANGANA EXP","19-01-2027",1680,"SL","SLEEPER","NDLS","S8","2 MB","F",31,705,20,30,0,755],"BR000004":["143-2504328","12721","DAKSHIN EXP","28-01-2027",1665,"3A","AC 3 TIER","NZM","B4","66 MB","F",27,1830,40,45,96,2011],"BR000005":["146-8735513","12704","FALAKNUMA EXP","20-12-2026",1545,"3A","AC 3 TIER","HWH","B2","40 SU","F",14,1700,40,45,89,1874],"BR000006":["164-9238128","18646","EAST COAST EXP","19-01-2027",1585,"3A","AC 3 TIER","HWH","B5","71 SL","F",67,1745,40,45,92,1922],"BR000007":["166-1425740","12791","SC DNR EXP","24-01-2027",1820,"2A","AC 2 TIER","DNR","A2","27 LB","M",58,2875,50,45,148,3118],"BR000008":["154-8885968","17230","SABARI EXP","25-12-2026",1535,"SL","SLEEPER","TVC","S1","67 UB","M",39,645,20,30,0,695],"BR000009":["169-5211189","12760","CHARMINAR EXP","18-01-2027",815,"3A","AC 3 TIER","TBM","B1","59 UB","F",51,895,40,45,49,1029],"BR000010":["125-5938778","12764","PADMAVATI EXP","18-01-2027",740,"3A","AC 3 TIER","TPTY","B5","65 LB","F",9,815,40,45,45,945],"BR000011":["162-7038721","20701","SC TPTY VANDE BHARAT","17-01-2027",662,"CC","AC CHAIR CAR","TPTY","C3","77 MS","M",25,810,40,45,45,940],"BR000012":["184-1564049","20834","SC VSKP VANDE BHARAT","19-01-2027",699,"EC","EXEC. CHAIR","VSKP","E1","33 MS","F",29,1645,60,75,89,1869],"BR000013":["123-8143344","12806","JANMABHOOMI EXP","20-01-2027",710,"CC","AC CHAIR CAR","VSKP","C2","57 MS","F",13,865,40,45,48,998],"BR000014":["152-3455491","12026","SC PUNE SHATABDI","25-12-2026",597,"EC","EXEC. CHAIR","PUNE","E1","24 MS","F",67,1405,60,75,77,1617],"BR000015":["110-4335171","17058","DEVAGIRI EXP","16-01-2027",1000,"SL","SLEEPER","CSMT","S2","1 LB","M",16,420,20,30,0,470],"BR000016":["100-6258696","12735","SC YPR GARIB RATH","28-01-2027",680,"3A","AC 3 TIER","YPR","B5","35 UB","F",53,750,40,45,42,877],"BR000017":["116-9467819","12437","SC NZM RAJDHANI EXP","02-01-2027",1660,"1A","AC FIRST","NZM","H1","18 UB","F",14,4400,60,75,227,4762],"BR000018":["164-7912869","12285","SC NZM DURONTO EXP","27-12-2026",1660,"3A","AC 3 TIER","NZM","B6","21 MB","F",60,1825,40,45,96,2006],"BR000019":["149-2232006","12723","TELANGANA EXP","12-01-2027",1680,"SL","SLEEPER","NDLS","S9","26 MB","M",62,705,20,30,0,755],"BR000020":["160-6498901","12721","DAKSHIN EXP","20-12-2026",1665,"3A","AC 3 TIER","NZM","B6","46 UB","F",37,1830,40,45,96,2011],"BR000021":["121-3581855","12704","FALAKNUMA EXP","17-01-2027",1545,"3A","AC 3 TIER","HWH","B1","64 SU","M",36,1700,40,45,89,1874],"BR000022":["190-2166158","18646","EAST COAST EXP","26-01-2027",1585,"2A","AC 2 TIER","HWH","A2","30 UB","F",11,2505,50,45,130,2730],"BR000023":["196-4162996","12791","SC DNR EXP","22-01-2027",1820,"SL","SLEEPER","DNR","S3","6 UB","F",54,765,20,30,0,815],"BR000024":["166-3310587","17230","SABARI EXP","21-01-2027",1535,"2A","AC 2 TIER","TVC","A1","9 LB","M",51,2425,50,45,126,2646],"BR000025":["110-7428783","12760","CHARMINAR EXP","15-01-2027",815,"3A","AC 3 TIER","TBM","B4","35 UB","F",20,895,40,45,49,1029],"BR000026":["153-5826306","12764","PADMAVATI EXP","17-01-2027",740,"3A","AC 3 TIER","TPTY","B2","34 MB","F",20,815,40,45,45,945],"BR000027":["167-5594149","20701","SC TPTY VANDE BHARAT","26-12-2026",662,"EC","EXEC. CHAIR","TPTY","E1","29 MS","M",63,1555,60,75,84,1774],"BR000028":["142-7845145","20834","SC VSKP VANDE BHARAT","24-12-2026",699,"CC","AC CHAIR CAR","VSKP","C4","1 WS","M",10,855,40,45,47,987],"BR000029":["168-4632979","12806","JANMABHOOMI EXP","23-01-2027",710,"CC","AC CHAIR CAR","VSKP","C3","46 WS","M",48,865,40,45,48,998],"BR000030":["185-3224963","12026","SC PUNE SHATABDI","06-01-2027",597,"EC","EXEC. CHAIR","PUNE","E1","37 MS","M",59,1405,60,75,77,1617],"BR000031":["107-6976939","17058","DEVAGIRI EXP","29-12-2026",1000,"3A","AC 3 TIER","CSMT","B1","56 SU","M",50,1100,40,45,59,1244],"BR000032":["108-5882776","12735","SC YPR GARIB RATH","05-01-2027",680,"3A","AC 3 TIER","YPR","B5","41 LB","F",19,750,40,45,42,877],"BR000033":["199-5312449","12437","SC NZM RAJDHANI EXP","19-12-2026",1660,"2A","AC 2 TIER","NZM","A2","5 LB","F",9,2625,50,45,136,2856],"BR000034":["112-6877173","12285","SC NZM DURONTO EXP","20-12-2026",1660,"SL","SLEEPER","NZM","S2","31 SL","F",58,695,20,30,0,745],"BR000035":["127-8762311","12723","TELANGANA EXP","13-01-2027",1680,"3A","AC 3 TIER","NDLS","B5","5 MB","F",52,1850,40,45,97,2032],"BR000036":["145-1966882","12721","DAKSHIN EXP","04-01-2027",1665,"SL","SLEEPER","NZM","S6","65 LB","F",65,700,20,30,0,750],"BR000037":["115-5981860","12704","FALAKNUMA EXP","06-01-2027",1545,"SL","SLEEPER","HWH","S5","43 UB","F",29,650,20,30,0,700],"BR000038":["107-2889074","18646","EAST COAST EXP","09-01-2027",1585,"2A","AC 2 TIER","HWH","A1","35 LB","M",48,2505,50,45,130,2730],"BR000039":["176-6070765","12791","SC DNR EXP","27-12-2026",1820,"SL","SLEEPER","DNR","S2","5 MB","M",36,765,20,30,0,815],"BR000040":["130-8062963","17230","SABARI EXP","14-01-2027",1535,"2A","AC 2 TIER","TVC","A1","23 LB","M",58,2425,50,45,126,2646],"BR000041":["169-7658179","12760","CHARMINAR EXP","20-12-2026",815,"3A","AC 3 TIER","TBM","B2","70 UB","F",59,895,40,45,49,1029],"BR000042":["161-8010859","12764","PADMAVATI EXP","20-12-2026",740,"SL","SLEEPER","TPTY","S4","3 UB","F",29,310,20,30,0,360],"BR000043":["165-5449700","20701","SC TPTY VANDE BHARAT","23-01-2027",662,"CC","AC CHAIR CAR","TPTY","C2","23 MS","F",49,810,40,45,45,940],"BR000044":["160-1978059","20834","SC VSKP VANDE BHARAT","19-12-2026",699,"EC","EXEC. CHAIR","VSKP","E1","43 MS","M",52,1645,60,75,89,1869],"BR000045":["135-6766126","12806","JANMABHOOMI EXP","02-01-2027",710,"CC","AC CHAIR CAR","VSKP","C7","47 MS","M",32,865,40,45,48,998],"BR000046":["160-6237740","12026","SC PUNE SHATABDI","17-01-2027",597,"EC","EXEC. CHAIR","PUNE","E1","41 WS","M",19,1405,60,75,77,1617],"BR000047":["166-7850588","17058","DEVAGIRI EXP","19-01-2027",1000,"2A","AC 2 TIER","CSMT","A2","10 UB","M",49,1580,50,45,84,1759],"BR000048":["133-3314594","12735","SC YPR GARIB RATH","11-01-2027",680,"3A","AC 3 TIER","YPR","B1","39 SL","M",66,750,40,45,42,877],"BR000049":["105-7598076","12437","SC NZM RAJDHANI EXP","25-01-2027",1660,"3A","AC 3 TIER","NZM","B5","28 LB","F",43,1825,40,45,96,2006],"BR000050":["193-7529890","12285","SC NZM DURONTO EXP","25-12-2026",1660,"2A","AC 2 TIER","NZM","A1","33 LB","F",44,2625,50,45,136,2856],"BR000051":["124-3721443","12723","TELANGANA EXP","25-01-2027",1680,"3A","AC 3 TIER","NDLS","B3","6 UB","F",27,1850,40,45,97,2032],"BR000052":["180-1158525","12721","DAKSHIN EXP","12-01-2027",1665,"3A","AC 3 TIER","NZM","B3","18 MB","F",36,1830,40,45,96,2011],"BR000053":["140-3428428","12704","FALAKNUMA EXP","21-01-2027",1545,"3A","AC 3 TIER","HWH","B5","22 UB","M",10,1700,40,45,89,1874],"BR000054":["138-4627088","18646","EAST COAST EXP","11-01-2027",1585,"SL","SLEEPER","HWH","S9","1 LB","M",47,665,20,30,0,715],"BR000055":["113-2226936","12791","SC DNR EXP","25-12-2026",1820,"2A","AC 2 TIER","DNR","A1","9 LB","F",25,2875,50,45,148,3118],"BR000056":["163-3029013","17230","SABARI EXP","26-12-2026",1535,"2A","AC 2 TIER","TVC","A2","42 UB","M",62,2425,50,45,126,2646],"BR000057":["199-2474161","12760","CHARMINAR EXP","10-01-2027",815,"2A","AC 2 TIER","TBM","A2","38 UB","F",58,1290,50,45,69,1454],"BR000058":["164-6565214","12764","PADMAVATI EXP","29-12-2026",740,"3A","AC 3 TIER","TPTY","B3","29 MB","F",67,815,40,45,45,945],"BR000059":["159-4693852","20701","SC TPTY VANDE BHARAT","30-12-2026",662,"EC","EXEC. CHAIR","TPTY","E1","21 WS","F",57,1555,60,75,84,1774],"BR000060":["119-8410022","20834","SC VSKP VANDE BHARAT","25-01-2027",699,"EC","EXEC. CHAIR","VSKP","E1","54 MS","M",36,1645,60,75,89,1869],"BR000061":["156-5422858","12806","JANMABHOOMI EXP","08-01-2027",710,"CC","AC CHAIR CAR","VSKP","C6","16 WS","M",43,865,40,45,48,998],"BR000062":["115-5494784","12026","SC PUNE SHATABDI","28-12-2026",597,"EC","EXEC. CHAIR","PUNE","E1","22 MS","F",45,1405,60,75,77,1617],"BR000063":["191-6522554","17058","DEVAGIRI EXP","13-01-2027",1000,"3A","AC 3 TIER","CSMT","B6","52 LB","F",30,1100,40,45,59,1244],"BR000064":["169-9668625","12735","SC YPR GARIB RATH","28-01-2027",680,"3A","AC 3 TIER","YPR","B6","64 SU","M",36,750,40,45,42,877],"BR000065":["101-5480437","12437","SC NZM RAJDHANI EXP","13-01-2027",1660,"2A","AC 2 TIER","NZM","A2","4 UB","F",17,2625,50,45,136,2856],"BR000066":["101-1629071","12285","SC NZM DURONTO EXP","18-01-2027",1660,"3A","AC 3 TIER","NZM","B5","54 UB","M",49,1825,40,45,96,2006],"BR000067":["158-9639285","12723","TELANGANA EXP","20-12-2026",1680,"SL","SLEEPER","NDLS","S5","42 MB","F",48,705,20,30,0,755],"BR000068":["101-2603776","12721","DAKSHIN EXP","31-12-2026",1665,"3A","AC 3 TIER","NZM","B1","72 SU","M",30,1830,40,45,96,2011],"BR000069":["190-6191677","12704","FALAKNUMA EXP","26-01-2027",1545,"SL","SLEEPER","HWH","S8","27 UB","M",45,650,20,30,0,700],"BR000070":["113-1474868","18646","EAST COAST EXP","25-01-2027",1585,"3A","AC 3 TIER","HWH","B6","67 UB","F",35,1745,40,45,92,1922],"BR000071":["160-6725494","12791","SC DNR EXP","20-01-2027",1820,"SL","SLEEPER","DNR","S3","71 SL","F",31,765,20,30,0,815],"BR000072":["141-5196018","17230","SABARI EXP","04-01-2027",1535,"3A","AC 3 TIER","TVC","B5","62 UB","M",50,1690,40,45,89,1864],"BR000073":["196-8820145","12760","CHARMINAR EXP","18-01-2027",815,"1A","AC FIRST","TBM","H1","1 LB","M",32,2160,60,75,115,2410],"BR000074":["106-7893064","12764","PADMAVATI EXP","07-01-2027",740,"3A","AC 3 TIER","TPTY","B5","52 LB","M",55,815,40,45,45,945],"BR000075":["176-6454230","20701","SC TPTY VANDE BHARAT","24-12-2026",662,"EC","EXEC. CHAIR","TPTY","E1","40 WS","F",29,1555,60,75,84,1774],"BR000076":["122-5319967","20834","SC VSKP VANDE BHARAT","23-12-2026",699,"EC","EXEC. CHAIR","VSKP","E1","12 MS","F",49,1645,60,75,89,1869],"BR000077":["154-9523401","12806","JANMABHOOMI EXP","17-01-2027",710,"CC","AC CHAIR CAR","VSKP","C4","4 MS","M",41,865,40,45,48,998],"BR000078":["141-7102640","12026","SC PUNE SHATABDI","27-12-2026",597,"CC","AC CHAIR CAR","PUNE","C5","63 MS","F",43,730,40,45,41,856],"BR000079":["119-3415550","17058","DEVAGIRI EXP","26-01-2027",1000,"2A","AC 2 TIER","CSMT","A1","10 UB","M",60,1580,50,45,84,1759],"BR000080":["122-3335198","12735","SC YPR GARIB RATH","05-01-2027",680,"3A","AC 3 TIER","YPR","B6","5 MB","F",43,750,40,45,42,877],"BR000081":["188-1899976","12437","SC NZM RAJDHANI EXP","17-01-2027",1660,"1A","AC FIRST","NZM","H1","5 LB","M",52,4400,60,75,227,4762],"BR000082":["128-9633177","12285","SC NZM DURONTO EXP","22-01-2027",1660,"SL","SLEEPER","NZM","S7","63 SL","F",65,695,20,30,0,745],"BR000083":["141-3443532","12723","TELANGANA EXP","14-01-2027",1680,"2A","AC 2 TIER","NDLS","A1","30 UB","M",39,2655,50,45,138,2888],"BR000084":["190-5315564","12721","DAKSHIN EXP","10-01-2027",1665,"SL","SLEEPER","NZM","S1","13 MB","F",57,700,20,30,0,750],"BR000085":["184-8266749","12704","FALAKNUMA EXP","31-12-2026",1545,"SL","SLEEPER","HWH","S3","65 LB","M",62,650,20,30,0,700],"BR000086":["120-9990266","18646","EAST COAST EXP","19-01-2027",1585,"SL","SLEEPER","HWH","S4","29 MB","F",55,665,20,30,0,715],"BR000087":["194-8389971","12791","SC DNR EXP","01-01-2027",1820,"3A","AC 3 TIER","DNR","B4","47 SL","F",14,2000,40,45,104,2189],"BR000088":["186-3651916","17230","SABARI EXP","24-12-2026",1535,"SL","SLEEPER","TVC","S4","15 SL","M",20,645,20,30,0,695],"BR000089":["170-3430713","12760","CHARMINAR EXP","31-12-2026",815,"3A","AC 3 TIER","TBM","B6","56 SU","F",27,895,40,45,49,1029],"BR000090":["158-5581623","12764","PADMAVATI EXP","19-12-2026",740,"2A","AC 2 TIER","TPTY","A2","26 UB","F",40,1170,50,45,63,1328],"BR000091":["158-7331759","20701","SC TPTY VANDE BHARAT","23-01-2027",662,"CC","AC CHAIR CAR","TPTY","C2","19 MS","M",68,810,40,45,45,940],"BR000092":["144-9814702","20834","SC VSKP VANDE BHARAT","24-12-2026",699,"EC","EXEC. CHAIR","VSKP","E1","44 MS","M",61,1645,60,75,89,1869],"BR000093":["108-9852288","12806","JANMABHOOMI EXP","24-12-2026",710,"CC","AC CHAIR CAR","VSKP","C5","5 WS","F",45,865,40,45,48,998],"BR000094":["169-1368534","12026","SC PUNE SHATABDI","17-01-2027",597,"CC","AC CHAIR CAR","PUNE","C7","74 MS","M",66,730,40,45,41,856],"BR000095":["121-9971906","17058","DEVAGIRI EXP","25-12-2026",1000,"3A","AC 3 TIER","CSMT","B2","4 LB","F",10,1100,40,45,59,1244],"BR000096":["193-6618915","12735","SC YPR GARIB RATH","26-01-2027",680,"3A","AC 3 TIER","YPR","B6","10 MB","M",28,750,40,45,42,877],"BR000097":["151-5000219","12437","SC NZM RAJDHANI EXP","17-01-2027",1660,"2A","AC 2 TIER","NZM","A1","21 LB","F",35,2625,50,45,136,2856],"BR000098":["124-2907857","12285","SC NZM DURONTO EXP","26-01-2027",1660,"SL","SLEEPER","NZM","S8","32 SU","F",46,695,20,30,0,745],"BR000099":["149-1571127","12723","TELANGANA EXP","20-12-2026",1680,"3A","AC 3 TIER","NDLS","B4","68 LB","F",59,1850,40,45,97,2032],"BR000100":["198-8242884","12721","DAKSHIN EXP","21-01-2027",1665,"SL","SLEEPER","NZM","S5","31 SL","M",31,700,20,30,0,750]};
+const BERTH = {LB:'Lower berth',MB:'Middle berth',UB:'Upper berth',SL:'Side lower',SU:'Side upper',WS:'Window seat',MS:'Middle seat'};
 const q = new URLSearchParams(location.search);
+const TNO = (q.get('t') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10), TK = TICKETS[TNO] || null;
 const P = { n: (q.get('n') || '').replace(/\D/g, '').slice(0, 6), f: (q.get('f') || '').replace(/\D/g, '').slice(0, 6), d: (q.get('d') || '').replace(/[^A-Z]/g, '').slice(0, 5), k: q.get('k') === 'P' ? 'P' : 'J', a: +(q.get('a') || 0) || 0, c: +(q.get('c') || 0) || 0 };
 let lang = ['en', 'hi', 'te'].includes(q.get('l')) ? q.get('l') : 'en', stage = 'pay';
 const t = (k) => TX[k][lang];
@@ -2419,11 +2432,102 @@ function downloadPdf() {
   const m = document.getElementById('pdfMsg'); if (m) m.textContent = t('pdfDone');
 }
 window.__eTicketPdf = eTicketPdf;
+function tkPdf() {
+  const [pnr, trn, tname, date, km, cls, clsName, dc, coach, seat, sex, age, base, rfee, sch, gst, total] = TK;
+  const sp = seat.split(' '), dest = (DEST[dc] || {}).en || dc;
+  const W = 420, H = 595, c = [];
+  const rgb = (hx) => [1, 3, 5].map((i) => (parseInt(hx.substr(i, 2), 16) / 255).toFixed(3)).join(' ');
+  const rect = (x, y, w, hh, col) => c.push(rgb(col) + ' rg ' + x + ' ' + y + ' ' + w + ' ' + hh + ' re f');
+  const line = (x1, y1, x2, y2, col) => c.push(rgb(col) + ' RG 0.8 w ' + x1 + ' ' + y1 + ' m ' + x2 + ' ' + y2 + ' l S');
+  const text = (s, x, y, size, font, col) => c.push('BT ' + rgb(col || '#1B2533') + ' rg /' + (font || 'F1') + ' ' + size + ' Tf ' + x + ' ' + y + ' Td (' + pdfEsc(s) + ') Tj ET');
+  const mid = (s, y, size, font, col) => text(s, ((W - String(s).length * size * 0.52) / 2).toFixed(1), y, size, font, col);
+  rect(0, 0, W, H, '#FFFFFF'); rect(0, H - 70, W, 70, '#0D2B5C'); rect(0, H - 73, W, 3, '#C9A227');
+  text('BHARAT RAILWAY', 24, H - 34, 22, 'F2', '#FFFFFF'); text('ELECTRONIC RESERVATION SLIP (E-TICKET)', 24, H - 54, 9.5, 'F1', '#E6EEFA');
+  rect(0, H - 97, W, 24, '#FFF3C4'); mid('DEMO ONLY - NO REAL MONEY - NOT VALID FOR TRAVEL', H - 89, 9, 'F2', '#5A1D0E');
+  // PNR band
+  rect(24, H - 150, W - 48, 42, '#EAF1FA');
+  text('PNR', 36, H - 124, 8.5, 'F1', '#4A5A70'); text(pnr, 36, H - 142, 17, 'F2', '#0D2B5C');
+  text('Ticket no.', 190, H - 124, 8.5, 'F1', '#4A5A70'); text(TNO, 190, H - 142, 13, 'F2', '#0D2B5C');
+  text('Class', 310, H - 124, 8.5, 'F1', '#4A5A70'); text(cls, 310, H - 142, 13, 'F2', '#0D2B5C');
+  // journey
+  let y = H - 180;
+  text('Train', 24, y, 9, 'F1', '#4A5A70'); text(trn + ' / ' + tname, 100, y, 11, 'F2'); y -= 20;
+  text('Journey date', 24, y, 9, 'F1', '#4A5A70'); text(date, 100, y, 11, 'F2'); y -= 20;
+  text('Class', 24, y, 9, 'F1', '#4A5A70'); text(clsName + ' (' + cls + ')', 100, y, 11, 'F2'); y -= 30;
+  rect(24, y - 34, W - 48, 44, '#F6F9FD');
+  text('FROM', 36, y - 4, 8, 'F1', '#4A5A70'); text('SECUNDERABAD JN (SC)', 36, y - 22, 12, 'F2', '#0D2B5C');
+  text('->', 205, y - 22, 12, 'F2', '#1F5FA8');
+  text('TO', 232, y - 4, 8, 'F1', '#4A5A70'); text(dest.toUpperCase() + ' (' + dc + ')', 232, y - 22, 12, 'F2', '#0D2B5C');
+  text('Distance: ' + km + ' km', 36, y - 46, 8.5, 'F1', '#4A5A70');
+  y -= 72;
+  // passenger table
+  rect(24, y - 4, W - 48, 18, '#0D2B5C');
+  text('Passenger', 32, y + 1, 8.5, 'F2', '#FFFFFF'); text('Age', 130, y + 1, 8.5, 'F2', '#FFFFFF'); text('Gender', 170, y + 1, 8.5, 'F2', '#FFFFFF');
+  text('Coach', 222, y + 1, 8.5, 'F2', '#FFFFFF'); text('Seat / berth', 262, y + 1, 8.5, 'F2', '#FFFFFF'); text('Status', 358, y + 1, 8.5, 'F2', '#FFFFFF');
+  y -= 20;
+  text('Passenger 1', 32, y, 10, 'F1'); text(String(age), 130, y, 10, 'F1'); text(sex === 'F' ? 'Female' : 'Male', 170, y, 10, 'F1');
+  text(coach, 222, y, 10, 'F2'); text(sp[0] + ' ' + (BERTH[sp[1]] || sp[1] || ''), 262, y, 9.5, 'F2'); text('CNF', 358, y, 10, 'F2', '#2F8A4C');
+  line(24, y - 8, W - 24, y - 8, '#C9D8EC');
+  y -= 32;
+  // fare
+  const yFare = y;
+  text('Fare details', 24, y, 10, 'F2', '#0D2B5C'); y -= 16;
+  [['Base fare', base], ['Reservation fee', rfee], ['Superfast charge', sch], ['GST', gst]].forEach(([k, v]) => { text(k, 32, y, 9.5, 'F1', '#4A5A70'); text('Rs ' + v, 190, y, 9.5, 'F1'); y -= 14; });
+  line(32, y + 6, 240, y + 6, '#C9D8EC'); y -= 6;
+  text('Total fare (demo)', 32, y, 10.5, 'F2'); text('Rs ' + total, 190, y, 10.5, 'F2', '#0D2B5C');
+  try {
+    const qq = qrcode(0, 'M'); qq.addData('BHARAT-RAILWAY|' + TNO + '|PNR' + pnr.replace('-', '') + '|' + trn + '|' + date + '|SC-' + dc + '|' + cls + '|' + coach + '-' + sp[0] + '|RS' + total); qq.make();
+    const n = qq.getModuleCount(), size = 110, cell = size / n, qx = W - 30 - size, qy = yFare + 6 - size;
+    rect(qx - 6, qy - 6, size + 12, size + 12, '#FFFFFF');
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (qq.isDark(r, col)) rect((qx + col * cell).toFixed(2), (qy + (n - 1 - r) * cell).toFixed(2), (cell + 0.05).toFixed(2), (cell + 0.05).toFixed(2), '#000000');
+    text('Show to the ticket checker', qx - 4, qy - 16, 8, 'F1', '#4A5A70');
+  } catch (e) {}
+  rect(0, 0, W, 46, '#EAF1FA'); rect(0, 46, W, 2, '#C9A227');
+  mid('Happy Journey - Shubh Yatra', 26, 12, 'F2', '#0D2B5C');
+  mid('Model e-ticket for the AHPS Class 9 Railway Ticket Counter exhibit', 11, 7.5, 'F1', '#4A5A70');
+  const stream = c.join('\n');
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>',
+    '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  let out = '%PDF-1.4\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  const xref = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+  return { bytes: out, name: 'Bharat-Railway-e-ticket-' + TNO + '.pdf' };
+}
+function saveTkPdf() {
+  const f = tkPdf(), url = URL.createObjectURL(new Blob([f.bytes], { type: 'application/pdf' })), a = document.createElement('a');
+  a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  const m = document.getElementById('pdfMsg'); if (m) m.textContent = t('pdfDone');
+}
+window.__tkPdf = () => tkPdf();
+function drawTicket(m) {
+  if (!TK) { m.innerHTML = '<div class="card"><p>' + esc(t('noTk')) + '</p></div><p class="note">' + esc(t('model')) + '</p>'; return; }
+  const [pnr, trn, tname, date, km, cls, clsName, dc, coach, seat, sex, age, base, rfee, sch, gst, total] = TK;
+  const dest = (DEST[dc] || {})[lang] || dc;
+  const details = '<dl class="kv"><dt>' + esc(t('no')) + '</dt><dd>' + esc(TNO) + '</dd><dt>' + esc(t('pnr')) + '</dt><dd>' + esc(pnr) + '</dd>' +
+    '<dt>' + esc(t('train')) + '</dt><dd>' + esc(trn + ' ' + tname) + '</dd><dt>' + esc(t('route')) + '</dt><dd>SC → ' + esc(dest) + ' (' + esc(dc) + ')</dd>' +
+    '<dt>' + esc(t('date')) + '</dt><dd>' + esc(date) + '</dd><dt>' + esc(t('cls')) + '</dt><dd>' + esc(cls + ' · ' + clsName) + '</dd>' +
+    '<dt>' + esc(t('seat')) + '</dt><dd>' + esc(coach + ' / ' + seat) + '</dd><dt>' + esc(t('pax1')) + '</dt><dd>' + esc(t(sex === 'F' ? 'female' : 'male') + ', ' + age + ' ' + t('yrs')) + '</dd></dl>' +
+    '<p class="split">' + esc(t('fareSplit')) + ': ₹' + base + ' + ₹' + rfee + ' + ₹' + sch + ' + ₹' + gst + ' = <b>₹' + total + '</b></p>';
+  if (stage === 'pay') m.innerHTML = '<div class="card"><div>' + esc(t('payE')) + '</div><div class="amt">₹' + total + '</div>' + details + '<button class="pay" id="payBtn">' + esc(t('pay')) + ' ₹' + total + ' (demo)</button></div><p class="note">' + esc(t('model')) + '</p>';
+  else if (stage === 'wait') m.innerHTML = '<div class="card" style="text-align:center"><div class="spin"></div><p>' + esc(t('wait')) + '</p></div>';
+  else m.innerHTML = '<div class="card done"><div class="tick">✓</div><h2 style="margin:6px 0">' + esc(t('ok')) + '</h2><div class="amt" style="font-size:36px">₹' + total + '</div>' +
+    '<p style="font-weight:700;margin:6px 0">' + esc(TNO) + ' · PNR ' + esc(pnr) + '<br>' + esc(trn + ' ' + tname) + '<br>SC → ' + esc(dest) + ' · ' + esc(date) + '</p>' +
+    '<p>' + esc(t('dlNow')) + '</p><button class="pay pdfb big" id="pdfBtn">⬇ ' + esc(t('pdf')) + '</button><p id="pdfMsg" class="note"></p></div><p class="note">' + esc(t('model')) + '</p>';
+  const b = document.getElementById('payBtn');
+  if (b) b.onclick = () => { stage = 'wait'; draw(); setTimeout(() => { stage = 'done'; draw(); }, 1600); };
+  const pb = document.getElementById('pdfBtn'); if (pb) pb.onclick = saveTkPdf;
+}
 function draw() {
   document.documentElement.lang = lang;
   document.getElementById('demo').textContent = t('demo');
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
   const m = document.getElementById('main');
+  if (TNO) { drawTicket(m); return; }
   if (!P.n || !P.f) { m.innerHTML = '<div class="card"><p>' + esc(t('noData')) + '</p></div><p class="note">' + esc(t('model')) + '</p>'; return; }
   const dn = P.k === 'P' ? 'Secunderabad (SC)' : 'SC → ' + esc((DEST[P.d] || {})[lang] || P.d) + ' (' + esc(P.d) + ')';
   const pax = P.k === 'P' ? P.a + ' ' + t('person') : P.a + ' ' + t('adult') + ', ' + P.c + ' ' + t('child');
